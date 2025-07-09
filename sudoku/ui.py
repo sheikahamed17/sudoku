@@ -9,6 +9,32 @@ class SudokuUI:
         self.root.configure(bg="#f0f0f0")
         self.game = None
         self.cells = {}
+        self.boards = [
+            [
+                [7, 8, 0, 4, 0, 0, 1, 2, 0],
+                [6, 0, 0, 0, 7, 5, 0, 0, 9],
+                [0, 0, 0, 6, 0, 1, 0, 7, 8],
+                [0, 0, 7, 0, 4, 0, 2, 6, 0],
+                [0, 0, 1, 0, 5, 0, 9, 3, 0],
+                [9, 0, 4, 0, 6, 0, 0, 0, 5],
+                [0, 7, 0, 3, 0, 0, 0, 1, 2],
+                [1, 2, 0, 0, 0, 7, 4, 0, 0],
+                [0, 4, 9, 2, 0, 6, 0, 0, 7]
+            ],
+            [
+                [0, 0, 0, 6, 0, 0, 4, 0, 0],
+                [7, 0, 0, 0, 0, 3, 6, 0, 0],
+                [0, 0, 0, 0, 9, 1, 0, 8, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 5, 0, 1, 8, 0, 0, 0, 3],
+                [0, 0, 0, 3, 0, 6, 0, 4, 5],
+                [0, 4, 0, 2, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0],
+                [0, 0, 0, 0, 0, 0, 0, 0, 0]
+            ]
+        ]
+        self.current_board_index = 0
+        self.initial_board = None # Store the initial board
         self.create_widgets()
         self.new_game()
 
@@ -44,17 +70,9 @@ class SudokuUI:
         self.status_bar.pack(side=tk.BOTTOM, fill=tk.X)
 
     def new_game(self):
-        board = [
-            [7, 8, 0, 4, 0, 0, 1, 2, 0],
-            [6, 0, 0, 0, 7, 5, 0, 0, 9],
-            [0, 0, 0, 6, 0, 1, 0, 7, 8],
-            [0, 0, 7, 0, 4, 0, 2, 6, 0],
-            [0, 0, 1, 0, 5, 0, 9, 3, 0],
-            [9, 0, 4, 0, 6, 0, 0, 0, 5],
-            [0, 7, 0, 3, 0, 0, 0, 1, 2],
-            [1, 2, 0, 0, 0, 7, 4, 0, 0],
-            [0, 4, 9, 2, 0, 6, 0, 0, 7]
-        ]
+        board = self.boards[self.current_board_index]
+        self.current_board_index = (self.current_board_index + 1) % len(self.boards)
+        self.initial_board = [row[:] for row in board] # Store a deep copy of the initial board
         self.game = Game(board)
         self.update_board()
         self.status_bar.config(text="New game started!")
@@ -65,7 +83,10 @@ class SudokuUI:
                 self.cells[(i, j)].delete(0, tk.END)
                 if self.game.get_board().board[i][j] != 0:
                     self.cells[(i, j)].insert(0, str(self.game.get_board().board[i][j]))
-                    self.cells[(i, j)].config(state="readonly", fg="#333")
+                    if self.initial_board[i][j] != 0: # Check against initial board
+                        self.cells[(i, j)].config(state="readonly", fg="#333")
+                    else:
+                        self.cells[(i, j)].config(state="normal", fg="#666")
                 else:
                     self.cells[(i, j)].config(state="normal", fg="#666")
 
@@ -77,6 +98,7 @@ class SudokuUI:
     def clear(self):
         for i in range(9):
             for j in range(9):
-                if self.cells[(i, j)].cget("state") == "normal":
+                if self.initial_board[i][j] == 0: # Only clear if it was not part of the initial board
                     self.cells[(i, j)].delete(0, tk.END)
+                    self.cells[(i, j)].config(state="normal", fg="#666") # Ensure it's editable
         self.status_bar.config(text="Board cleared!")
