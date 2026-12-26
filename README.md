@@ -1,35 +1,38 @@
-# Sudoku Game and Solver
+# Sudoku
 
-## Description
-This is a simple Sudoku game and solver application built with Python. It features a graphical user interface (GUI) for playing Sudoku and includes a backtracking algorithm to solve any given Sudoku puzzle.
+A desktop Sudoku board with a built-in solver, written in Python with Tkinter. It uses only the standard library.
 
-## Features
--   **Interactive GUI:** Play Sudoku with a user-friendly graphical interface.
--   **Sudoku Solver:** Automatically solves Sudoku puzzles using an efficient backtracking algorithm.
--   **New Game:** Start a new game with a pre-defined Sudoku puzzle.
--   **Clear Board:** Clear the current board to start fresh.
--   **Responsive Design:** The GUI is designed to be responsive and visually appealing.
+## Run it
 
-## How to Run
-To run the Sudoku game, follow these steps:
+```bash
+git clone https://github.com/sheikahamed17/sudoku.git
+cd sudoku
+python main.py
+```
 
-1.  **Navigate to the project directory:**
-    ```bash
-    cd C:\Users\SDMrSheikAhamed\Documents\Projects\sudoku
-    ```
+You need Python 3 with Tkinter. It comes with Python on Windows; on Debian or Ubuntu, run `sudo apt install python3-tk`.
 
-2.  **Run the main application:**
-    ```bash
-    python main.py
-    ```
-    This will open the Sudoku game GUI.
+## What it does
 
-## Technologies Used
--   **Python 3:** The core programming language.
--   **Tkinter:** Python's standard GUI (Graphical User Interface) toolkit for creating the interactive application.
+- **New Game** switches between two built-in puzzles.
+- **Solve** fills in the whole board.
+- **Clear** empties the cells that weren't part of the puzzle.
 
-## Contributing
-Contributions are welcome! If you have any suggestions or improvements, feel free to open an issue or submit a pull request.
+## How the solver works
+
+It uses backtracking. Find the first empty cell, try each number from 1 to 9 that breaks no rule, and move on. If a cell has no number left, go back and change the one before it. Both built-in puzzles solve in well under a second.
+
+| File | What it does |
+|---|---|
+| `sudoku/board.py` | The grid: finds empty cells and checks the row, column and box rules |
+| `sudoku/solver.py` | The backtracking solver |
+| `sudoku/game.py` | Connects a board to its solver |
+| `sudoku/ui.py` | The Tkinter window |
+
+## Not there yet
+
+Numbers you type aren't checked, and **Solve** works from the original puzzle, not from your entries.
 
 ## License
-This project is open-source and available under the MIT License.
+
+MIT
